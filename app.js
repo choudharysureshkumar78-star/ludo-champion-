@@ -1332,7 +1332,7 @@ if (googleContinueBtn) googleContinueBtn.addEventListener("click", () => {
 
 // === v6.38 Real Firebase Auth Integration (ludo-champion-7a2fe) ===
 const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBkNwogF901wOUHr3fgofVEDBhzp-AqV3s",
+  apiKey: "AIzaSyBkNwogF9O1wOUHr3fgofVEDBhzp-AqV3s",
   authDomain: "ludo-champion-7a2fe.firebaseapp.com",
   projectId: "ludo-champion-7a2fe",
   storageBucket: "ludo-champion-7a2fe.firebasestorage.app",
