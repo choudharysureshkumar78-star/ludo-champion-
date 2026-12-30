@@ -1,500 +1,75 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="royal">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Ludo Champ — Royal v6.38</title>
-  <link rel="stylesheet" href="themes.css?v=98" />
-  <link rel="stylesheet" href="style.css?v=98" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>👑</text></svg>" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ludo Champion</title>
+  <link rel="stylesheet" href="./style.css?v=4" />
+  <link rel="stylesheet" href="./themes.css?v=4" />
 </head>
-<body>
-  <canvas id="particlesCanvas" aria-hidden="true"></canvas>
+<body class="home-page">
+  <div id="homeScreen" class="home-screen">
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <img
+          src="./assets/splash-logo.png"
+          alt="Ludo Champion"
+          class="brand-logo"
+          onerror="this.style.display='none';"
+        />
+        <span class="brand-title">Ludo Champ Royal Home</span>
+      </div>
 
-  <!-- SPLASH SCREEN (Logo + Loading before Home) -->
-  <div id="splashScreen" class="splash-screen" aria-label="Ludo Champ Loading">
-    <div class="splash-glow"></div>
-    <div class="splash-content">
-      <div class="splash-logo-wrap">
-        <svg class="splash-crown hidden-crown" viewBox="0 0 64 40" width="54" height="34">
-          <defs>
-            <linearGradient id="spCrown" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#fff49a"/>
-              <stop offset="50%" stop-color="#f59e0b"/>
-              <stop offset="100%" stop-color="#92400e"/>
-            </linearGradient>
-          </defs>
-          <path d="M6 34 L2 10 L18 22 L32 4 L46 22 L62 10 L58 34 Z" fill="url(#spCrown)" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="32" cy="4" r="3" fill="#fef08a"/>
-          <circle cx="32" cy="24" r="3.5" fill="#e11d48" stroke="#fde047" stroke-width="1"/>
-          <circle cx="16" cy="25" r="2.5" fill="#10b981" stroke="#fde047" stroke-width="1"/>
-          <circle cx="48" cy="25" r="2.5" fill="#38bdf8" stroke="#fde047" stroke-width="1"/>
-        </svg>
-        <div class="splash-emblem">
-          <img src="assets/splash-logo.png?v=98" alt="Ludo Champ Logo" class="splash-logo-img" />
+      <div class="top-actions">
+        <div class="currency-pill" id="coinsPill" title="Coins">
+          <span class="pill-label">Coins</span>
+          <span id="coinCount">0</span>
         </div>
+        <div class="currency-pill" id="gemsPill" title="Gems">
+          <span class="pill-label">Gems</span>
+          <span id="gemCount">0</span>
+        </div>
+        <button type="button" id="settingsBtn" class="icon-btn" aria-label="Settings">
+          <img
+            src="./assets/settings-icon.png"
+            alt="Settings"
+            onerror="this.style.display='none'; this.parentElement.textContent='⚙';"
+          />
+        </button>
       </div>
-      <h1 class="splash-title">LUDO CHAMP</h1>
-      <p class="splash-sub">ROYAL EDITION</p>
-      <div class="splash-loader-track">
-        <div class="splash-loader-fill" id="splashFill"></div>
-      </div>
-      <small class="splash-status" id="splashStatus">Loading...</small>
-    </div>
+    </header>
+
+    <main class="home-main">
+      <section class="hero-card">
+        <div class="hero-meta">
+          <span id="accountBadge" class="account-badge">Guest ID: 00000000</span>
+        </div>
+        <h1 class="hero-title">Ludo Champion</h1>
+        <p class="hero-sub">Fast matches, clean board, zero clutter.</p>
+        <div class="hero-actions">
+          <button type="button" id="quickPlayBtn" class="btn-primary">Quick Play</button>
+          <button type="button" id="roomCodeBtn" class="btn-secondary">Room Code</button>
+        </div>
+      </section>
+
+      <section class="modes-grid">
+        <button type="button" class="mode-card" data-mode="1v1">1v1 Duel</button>
+        <button type="button" class="mode-card" data-mode="2v2">2v2 Team</button>
+        <button type="button" class="mode-card" data-mode="4p">4-Player</button>
+        <button type="button" class="mode-card" data-mode="bot">Bot vs Player</button>
+        <button type="button" class="mode-card" data-mode="pass">Pass &amp; Play</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item" data-tab="events">Events</button>
+      <button type="button" class="nav-item" data-tab="friends">Friends</button>
+      <button type="button" class="nav-item is-active" data-tab="home">Home</button>
+      <button type="button" class="nav-item" data-tab="inventory">My Inventory</button>
+      <button type="button" class="nav-item" data-tab="shop">Shop</button>
+    </nav>
   </div>
 
-
-
-  <div class="app-shell">
-    
-    <!-- LOGIN SCREEN (v6.35 — Appears right after Splash Logo, before Home Screen) -->
-    <main id="loginScreen" class="screen login-screen active" aria-label="Login">
-      <div class="login-bg-glow"></div>
-      <div class="login-container">
-        <div class="login-hero">
-          <div class="login-crown">👑</div>
-          <h1 class="login-title">LUDO <span>CHAMPION</span></h1>
-          <div class="login-trophy">🏆</div>
-        </div>
-
-        <div class="login-card">
-          <div class="login-card-header">
-            <span class="lh-star">★</span>
-            <span>Login</span>
-            <span class="lh-star">★</span>
-          </div>
-
-          <button type="button" id="loginGoogleBtn" class="login-btn btn-google">
-            <span class="lb-icon">G</span>
-            <span>Continue with Google</span>
-          </button>
-
-          <button type="button" id="loginFacebookBtn" class="login-btn btn-facebook">
-            <span class="lb-icon">f</span>
-            <span>Continue with Facebook</span>
-          </button>
-
-          <button type="button" id="loginAppleBtn" class="login-btn btn-apple">
-            <span class="lb-icon"></span>
-            <span>Continue with Apple</span>
-          </button>
-
-          <button type="button" id="loginMobileBtn" class="login-btn btn-mobile">
-            <span class="lb-icon">📱</span>
-            <span>Login with Mobile</span>
-          </button>
-
-          <div class="login-divider"><span>OR</span></div>
-
-          <button type="button" id="loginGuestBtn" class="login-btn btn-guest">
-            <span class="lb-icon">👤</span>
-            <span>Guest Login</span>
-          </button>
-        </div>
-
-        <p class="login-footer">Don't have an account? <button type="button" id="loginRegisterBtn" class="login-link-btn">Register</button></p>
-      </div>
-    </main>
-
-    <!-- MOBILE LOGIN / BIND MODAL (2-Step SMS OTP Flow — v6.37) -->
-    <div id="mobileLoginModal" class="modal hidden" role="dialog" aria-label="Mobile Login">
-      <div class="modal-card">
-        <div class="modal-head">
-          <h3 id="mobileModalTitle">Login with Mobile</h3>
-          <button id="closeMobileLoginModal" class="icon-btn" aria-label="Close">✕</button>
-        </div>
-        <p class="modal-label">Enter your 10-digit mobile number</p>
-        <div style="display:flex; gap:8px;">
-          <input type="tel" id="mobileNumberInput" class="hs-name-input" maxlength="10" placeholder="9876543210" />
-          <button type="button" id="sendOtpBtn" class="btn-small" style="white-space:nowrap;">Send OTP</button>
-        </div>
-        <div id="otpStepWrap" class="hidden" style="margin-top:10px;">
-          <p class="modal-label" id="otpStatusLabel" style="color:#fde047;">OTP sent via SMS!</p>
-          <input type="number" id="mobileOtpInput" class="hs-name-input" maxlength="4" placeholder="Enter 4-digit OTP" />
-          <div class="winner-actions" style="margin-top:12px;">
-            <button type="button" id="verifyMobileBtn" class="btn-small">Verify &amp; Continue</button>
-            <button type="button" id="cancelMobileBtn" class="btn-small secondary">Cancel</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- HOME SCREEN: 100% Exact 3D Royal Artwork + Interactive Hitboxes -->
-    <main id="homeScreen" class="screen home-art-screen">
-      <div class="art-stage" id="artStage">
-        <img src="assets/home-bg.png?v=98" alt="Ludo Champ Royal Home" class="home-bg-img" draggable="false" />
-
-        <!-- Top Profile & Currency Hitboxes -->
-        <button class="hitbox profile-hb" id="profileBtn" aria-label="Profile Rohit_99"></button>
-        <button class="hitbox coins-hb" id="addCoinsBtn" aria-label="Add Coins"></button>
-        <button class="hitbox gems-hb" id="addGemsBtn" aria-label="Add Gems"></button>
-        <button class="hitbox settings-hb home-settings-visible" id="themeBtn" aria-label="Settings"><img src="assets/settings-icon.png?v=98" alt="Settings" class="settings-icon-img" draggable="false" /></button>
-        <button class="hitbox sound-hb" id="soundToggle" aria-label="Toggle Sound"></button>
-        <button class="hitbox mail-hb" id="mailBtn" aria-label="Inbox"></button>
-
-        <!-- Season 4 Royal Tournament Banner -->
-        <button class="hitbox banner-hb" id="seasonBannerBtn" aria-label="Season 4 Royal Tournament"></button>
-        <button class="hitbox banner-close-hb" id="closeBannerBtn" aria-label="Close Banner"></button>
-
-        <!-- 6 Mode Card Hitboxes with Live Glow/Shine Animations -->
-        <button class="hitbox mode-card featured online-hb" data-mode="online" aria-label="Online Multiplayer">
-          <span class="card-shine"></span>
-        </button>
-        <button class="hitbox mode-card friends-hb" data-mode="friends" aria-label="Play With Friends">
-          <span class="card-shine delay-1"></span>
-        </button>
-        <button class="hitbox mode-card pass-hb" data-mode="pass" aria-label="Pass and Play">
-          <span class="card-shine delay-2"></span>
-        </button>
-        <button class="hitbox mode-card bot-hb" data-mode="bot" aria-label="Vs Computer">
-          <span class="card-shine delay-3"></span>
-        </button>
-        <button class="hitbox mode-card tournament-hb" data-mode="tournament" aria-label="Tournaments">
-          <span class="card-shine delay-4"></span>
-        </button>
-        <button class="hitbox mode-card quick-hb" data-mode="quick" aria-label="Quick Match">
-          <span class="card-shine delay-5"></span>
-        </button>
-
-        <!-- Daily Rewards Strip -->
-        <button class="hitbox daily-hb" id="claimRewardBtn" aria-label="Claim Daily Reward"></button>
-        <button class="hitbox daily-close-hb" id="closeDailyBtn" aria-label="Hide Daily Rewards"></button>
-
-        <!-- Bottom Navigation Tabs -->
-        <nav class="nav-hitboxes" aria-label="Bottom Navigation">
-          <button class="hitbox nav-hb" data-tab="events" aria-label="Events"></button>
-          <button class="hitbox nav-hb" data-tab="friends" aria-label="Friends"></button>
-          <button class="hitbox nav-hb active" data-tab="home" aria-label="Home"></button>
-          <button class="hitbox nav-hb" data-tab="inventory" aria-label="My Inventory"></button>
-          <button class="hitbox nav-hb" data-tab="shop" aria-label="Shop"></button>
-        </nav>
-      </div>
-    </main>
-
-    <!-- GAME SCREEN (Playable Ludo Board + Profiles + Active-Only Dice + Double Emoji) -->
-    <main id="gameScreen" class="screen game-screen">
-      <div class="match-header">
-        <button id="gameSettingsBtn" class="btn-settings-gold" aria-label="Game Settings" title="Settings"><img src="assets/settings-icon.png?v=98" alt="Settings" class="settings-icon-img" draggable="false" /></button>
-        <div class="room-pill" id="roomPill">ROOM #48291</div>
-        <div class="header-spacer" aria-hidden="true"></div>
-      </div>
-
-      <!-- Top Player Row: Red (0) & Green (1) -->
-      <div class="players-row top-row">
-        <div class="player-slot" data-player="0" id="slot-red">
-          <button type="button" class="player-card" data-target="0" title="Tap for special reaction">
-            <strong class="player-name">Rohit_99</strong>
-            <span class="avatar-ring square-avatar"><span class="avatar-face">👑</span></span>
-            <span class="player-timer-txt" id="timer-0">15s</span>
-            <span class="reaction-bubble" id="bubble-0"></span>
-          </button>
-          <button type="button" class="dice-box player-dice active-dice" data-dice="gold" data-player-dice="0" aria-label="Roll Red Dice">
-            <span class="dice-pips" id="diceFace-0"></span>
-          </button>
-        </div>
-
-        <div class="player-slot right-slot" data-player="1" id="slot-green">
-          <button type="button" class="dice-box player-dice" data-dice="gold" data-player-dice="1" aria-label="Roll Green Dice">
-            <span class="dice-pips" id="diceFace-1"></span>
-          </button>
-          <button type="button" class="player-card" data-target="1" title="Tap for special reaction">
-            <strong class="player-name">Aman</strong>
-            <span class="avatar-ring square-avatar"><span class="avatar-face">🦁</span></span>
-            <span class="player-timer-txt" id="timer-1"></span>
-            <span class="reaction-bubble" id="bubble-1"></span>
-          </button>
-        </div>
-      </div>
-
-      <div class="board-wrap">
-        <div id="ludoBoard" class="ludo-board" aria-label="Ludo Board"></div>
-        <div id="broadcastPopup" class="broadcast-popup hidden"></div>
-      </div>
-
-      <!-- Bottom Player Row: Blue (3) & Yellow (2) -->
-      <div class="players-row bottom-row">
-        <div class="player-slot" data-player="3" id="slot-blue">
-          <button type="button" class="player-card" data-target="3" title="Tap for special reaction">
-            <strong class="player-name">Bot_AI</strong>
-            <span class="avatar-ring square-avatar"><span class="avatar-face">🦅</span></span>
-            <span class="player-timer-txt" id="timer-3"></span>
-            <span class="reaction-bubble" id="bubble-3"></span>
-          </button>
-          <button type="button" class="dice-box player-dice" data-dice="gold" data-player-dice="3" aria-label="Roll Blue Dice">
-            <span class="dice-pips" id="diceFace-3"></span>
-          </button>
-        </div>
-
-        <div class="player-slot right-slot" data-player="2" id="slot-yellow">
-          <button type="button" class="dice-box player-dice" data-dice="gold" data-player-dice="2" aria-label="Roll Yellow Dice">
-            <span class="dice-pips" id="diceFace-2"></span>
-          </button>
-          <button type="button" class="player-card" data-target="2" title="Tap for special reaction">
-            <strong class="player-name">Priya</strong>
-            <span class="avatar-ring square-avatar"><span class="avatar-face">💎</span></span>
-            <span class="player-timer-txt" id="timer-2"></span>
-            <span class="reaction-bubble" id="bubble-2"></span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Special Reaction Menu (opens when tapping a player's profile) -->
-      <div id="specialReactionMenu" class="special-reaction-menu hidden" role="dialog" aria-label="Special Reaction">
-        <span class="special-title" id="specialTargetLabel">React to Player</span>
-        <div class="special-grid">
-          <button type="button" class="special-btn" data-special="😂">😂</button>
-          <button type="button" class="special-btn" data-special="😭">😭</button>
-          <button type="button" class="special-btn" data-special="😡">😡</button>
-          <button type="button" class="special-btn" data-special="👍">👍</button>
-          <button type="button" class="special-btn" data-special="❤️">❤️</button>
-        </div>
-      </div>
-
-      <!-- Samuhik (All / Broadcast) Emoji Bar -->
-      <div class="emote-bar" title="Samuhik Emoji (All Players)">
-        <span class="emote-tag">ALL</span>
-        <button type="button" class="emote-btn" data-broadcast="😄">😄</button>
-        <button type="button" class="emote-btn" data-broadcast="🔥">🔥</button>
-        <button type="button" class="emote-btn" data-broadcast="😎">😎</button>
-        <button type="button" class="emote-btn" data-broadcast="👏">👏</button>
-        <button type="button" class="emote-btn" data-broadcast="😱">😱</button>
-      </div>
-    </main>
-
-    <!-- THEME & DICE MODAL -->
-    <div id="themeModal" class="modal hidden">
-      <div class="modal-card">
-        <div class="modal-head">
-          <h3>Board Themes &amp; Dice</h3>
-          <button id="closeThemeModal" class="icon-btn">✕</button>
-        </div>
-        <p class="modal-label">Board Theme</p>
-        <div class="selector-grid">
-          <button class="select-tile" data-set-theme="classic">Classic Wood</button>
-          <button class="select-tile" data-set-theme="neon">Neon Cyber</button>
-          <button class="select-tile active" data-set-theme="royal">Royal Gold</button>
-          <button class="select-tile" data-set-theme="forest">Fantasy Forest</button>
-        </div>
-        <p class="modal-label">Dice Skin</p>
-        <div class="selector-grid">
-          <button class="select-tile active" data-set-dice="gold">Golden Lucky</button>
-          <button class="select-tile" data-set-dice="ice">Crystal Ice</button>
-          <button class="select-tile" data-set-dice="fire">Neon Fire</button>
-          <button class="select-tile" data-set-dice="wood">Wooden Vintage</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- WINNER MODAL -->
-    <div id="winnerModal" class="modal hidden">
-      <div class="modal-card winner-card">
-        <div class="winner-crown">👑</div>
-        <h2 id="winnerTitle">Rohit_99 Wins!</h2>
-        <p id="winnerSub" class="modal-label">Royal Champion • +1,000 Coins</p>
-        <div class="winner-actions">
-          <button id="rematchBtn" class="btn-small">Play Again</button>
-          <button id="winnerHomeBtn" class="btn-small secondary">Home</button>
-        </div>
-      </div>
-    </div>
-
-    
-    <!-- IN-GAME SETTINGS MODAL (3 Options: Sound, Kampan/Vibration, Exit) -->
-    <div id="gameSettingsModal" class="modal hidden" role="dialog" aria-label="Game Settings">
-      <div class="modal-card game-settings-card">
-        <div class="modal-head">
-          <h3>Settings</h3>
-          <button id="closeGameSettingsModal" class="icon-btn" aria-label="Close Settings">✕</button>
-        </div>
-        <div class="settings-list">
-          <button type="button" id="gsMusicBtn" class="settings-option-btn">
-            <span class="so-icon" id="gsMusicIcon">🎵</span>
-            <span class="so-label" id="gsMusicLabel">Music: On</span>
-          </button>
-          <button type="button" id="gsSoundBtn" class="settings-option-btn">
-            <span class="so-icon" id="gsSoundIcon">🔊</span>
-            <span class="so-label" id="gsSoundLabel">Sound: On</span>
-          </button>
-          <button type="button" id="gsVibBtn" class="settings-option-btn">
-            <span class="so-icon" id="gsVibIcon">📳</span>
-            <span class="so-label" id="gsVibLabel">Vibration: On</span>
-          </button>
-          <button type="button" id="gsExitBtn" class="settings-option-btn exit-opt">
-            <span class="so-icon">🚪</span>
-            <span class="so-label">Exit</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- EXIT CONFIRMATION MODAL (Yes / No) -->
-    <div id="exitConfirmModal" class="modal hidden" role="dialog" aria-label="Confirm Exit">
-      <div class="modal-card confirm-exit-card">
-        <div class="winner-crown">🚪</div>
-        <h3>Exit Match?</h3>
-        <p class="modal-label">Are you sure you want to exit the match?</p>
-        <div class="winner-actions">
-          <button type="button" id="exitYesBtn" class="btn-small exit-yes-btn">Yes</button>
-          <button type="button" id="exitNoBtn" class="btn-small secondary">No</button>
-        </div>
-      </div>
-    </div>
-
-    
-    <!-- PLAYER COUNT MODAL (2 Player / 4 Player) -->
-    <div id="playerCountModal" class="modal hidden" role="dialog" aria-label="Select Players">
-      <div class="modal-card player-count-card">
-        <div class="modal-head">
-          <h3 id="pcModalTitle">Select Format</h3>
-          <button id="closePlayerCountModal" class="icon-btn" aria-label="Close">✕</button>
-        </div>
-        <p class="modal-label">Choose how many players will play</p>
-        <div class="pc-grid">
-          <button type="button" id="pc2Btn" class="pc-btn">
-            <span class="pc-icon">👥</span>
-            <strong>2 Players</strong>
-            <small>1v1 Quick Match</small>
-          </button>
-          <button type="button" id="pc4Btn" class="pc-btn">
-            <span class="pc-icon">👨‍👩‍👧‍👦</span>
-            <strong>4 Players</strong>
-            <small>Full Royal Match</small>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    
-    <!-- HOME SCREEN FULL ROYAL SETTINGS MODAL (v6.34) -->
-    <div id="homeSettingsModal" class="modal hidden home-settings-overlay" role="dialog" aria-label="Settings">
-      <div class="hs-panel">
-        <div class="hs-header">
-          <span class="hs-gear">⚙️</span>
-          <h2>Settings</h2>
-          <button id="closeHomeSettingsModal" class="icon-btn hs-close" aria-label="Close Settings">✕</button>
-        </div>
-
-        <div class="hs-profile-card">
-          <div class="hs-avatar-circle" id="hsAvatarCircle" title="Tap to change photo" style="cursor:pointer;">
-            <span id="hsAvatarEmoji" class="hs-avatar-emoji">🤴</span>
-          </div>
-          <div class="hs-profile-info">
-            <small>Player Name • ID: <span id="hsPlayerId">--------</span></small>
-            <strong id="hsPlayerName">Rohit_99</strong>
-            <small id="hsAuthProvider" style="color:#fde047;">Guest Account</small>
-          </div>
-          <button type="button" id="hsChangeNameBtn" class="hs-gold-btn">✏️ Change Name</button>
-        </div>
-
-        <div class="hs-rows">
-          <div class="hs-row">
-            <div class="hs-row-left"><span class="hs-icon">🔊</span><span>Sound</span></div>
-            <button type="button" id="hsSoundToggle" class="hs-pill-toggle is-on">ON</button>
-          </div>
-          <div class="hs-row">
-            <div class="hs-row-left"><span class="hs-icon">🎵</span><span>Music</span></div>
-            <button type="button" id="hsMusicToggle" class="hs-pill-toggle is-on">ON</button>
-          </div>
-          <div class="hs-row">
-            <div class="hs-row-left"><span class="hs-icon">📳</span><span>Vibration</span></div>
-            <button type="button" id="hsVibToggle" class="hs-pill-toggle is-on">ON</button>
-          </div>
-          <div class="hs-row">
-            <div class="hs-row-left"><span class="hs-icon">🌐</span><span>Language</span></div>
-            <button type="button" id="hsLangBtn" class="hs-gold-btn small">English ▾</button>
-          </div>
-          <div class="hs-row">
-            <div class="hs-row-left"><span class="hs-icon">🔔</span><span>Notifications</span></div>
-            <button type="button" id="hsNotifToggle" class="hs-pill-toggle is-on">ON</button>
-          </div>
-          <div class="hs-row">
-            <div class="hs-row-left"><span class="hs-icon">☁️</span><span>Backup &amp; Restore</span></div>
-            <button type="button" id="hsBackupBtn" class="hs-gold-btn small">Backup</button>
-          </div>
-          <div class="hs-row">
-            <div class="hs-row-left"><span class="hs-icon">ℹ️</span><span>About Game</span></div>
-            <button type="button" class="hs-gold-btn small" disabled>Version 6.34</button>
-          </div>
-        </div>
-
-        
-        <div class="hs-bind-section" id="hsBindSection">
-          <small class="hs-bind-title">Bind Account (Save Progress)</small>
-          <div class="hs-bind-btns">
-            <button type="button" id="bindGoogleBtn" class="hs-bind-chip">G Google</button>
-            <button type="button" id="bindFbBtn" class="hs-bind-chip">f Facebook</button>
-            <button type="button" id="bindMobileBtn" class="hs-bind-chip">📱 Mobile</button>
-          </div>
-        </div>
-
-        <button type="button" id="hsLogoutBtn" class="hs-logout-btn">↪ Logout</button>
-      </div>
-    </div>
-
-    <!-- CHANGE PLAYER NAME MODAL -->
-    <div id="changeNameModal" class="modal hidden" role="dialog" aria-label="Change Player Name">
-      <div class="modal-card">
-        <div class="modal-head">
-          <h3>Change Player Name</h3>
-          <button id="closeChangeNameModal" class="icon-btn" aria-label="Close">✕</button>
-        </div>
-        <p class="modal-label">Enter your new display name</p>
-        <input type="text" id="newPlayerNameInput" class="hs-name-input" maxlength="16" placeholder="Rohit_99" />
-        <div class="winner-actions" style="margin-top:12px;">
-          <button type="button" id="savePlayerNameBtn" class="btn-small">Save</button>
-          <button type="button" id="cancelPlayerNameBtn" class="btn-small secondary">Cancel</button>
-        </div>
-      </div>
-    </div>
-
-    <input type="file" id="avatarFileInput" accept="image/*" style="display:none;" />
-    
-    <!-- FACEBOOK CONNECT / BIND MODAL (v6.36) -->
-    <div id="fbConnectModal" class="modal hidden" role="dialog" aria-label="Connect Facebook">
-      <div class="modal-card fb-connect-card">
-        <div class="fb-header">
-          <span class="fb-logo-box">f</span>
-          <strong>Facebook</strong>
-          <button id="closeFbConnectModal" class="icon-btn" style="margin-left:auto;" aria-label="Close">✕</button>
-        </div>
-        <div class="fb-body">
-          <div class="fb-app-badge">👑</div>
-          <p class="fb-prompt"><strong>Ludo Champion</strong> wants to connect to your Facebook account to save your 8-digit Guest ID &amp; progress.</p>
-          <input type="text" id="fbNameInput" class="hs-name-input" maxlength="24" placeholder="Your Facebook Name (e.g. Rohit Kumar)" />
-          <div class="fb-actions">
-            <button type="button" id="fbContinueBtn" class="fb-continue-btn">Continue with Facebook</button>
-            <button type="button" id="fbCancelBtn" class="btn-small secondary" style="width:100%;">Cancel</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    
-    <!-- GOOGLE CONNECT / BIND MODAL (v6.37) -->
-    <div id="googleConnectModal" class="modal hidden" role="dialog" aria-label="Connect Google">
-      <div class="modal-card google-connect-card">
-        <div class="fb-header" style="background:#ffffff; color:#1f2937; border-bottom:1px solid #e5e7eb;">
-          <span class="fb-logo-box" style="color:#ea4335; border:1px solid #e5e7eb;">G</span>
-          <strong>Sign in with Google</strong>
-          <button id="closeGoogleConnectModal" class="icon-btn" style="margin-left:auto; color:#111; background:#f3f4f6;" aria-label="Close">✕</button>
-        </div>
-        <div class="fb-body">
-          <div class="fb-app-badge">👑</div>
-          <p class="fb-prompt"><strong>Ludo Champion</strong> wants to connect your Google account.</p>
-          <input type="text" id="googleNameInput" class="hs-name-input" maxlength="24" placeholder="Your Google Name (e.g. Rohit Kumar)" />
-          <div class="fb-actions">
-            <button type="button" id="googleContinueBtn" class="fb-continue-btn" style="background:#1a73e8;">Continue with Google</button>
-            <button type="button" id="googleCancelBtn" class="btn-small secondary" style="width:100%;">Cancel</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="toast" class="toast hidden"></div>
-  </div>
-
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="app.js?v=98"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>
